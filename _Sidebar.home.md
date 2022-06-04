@@ -4,9 +4,9 @@
 
 [BM.js](https://github.com/mb1te/string-aglortithms-visualizing/wiki/BM.js)
 
-[KMP.js](https://github.com/mb1te/string-aglortithms-visualizing/wiki/BM.js)
+[KMP.js](https://github.com/mb1te/string-aglortithms-visualizing/wiki/KMP.js)
 
-[Trie.js](https://github.com/mb1te/string-aglortithms-visualizing/wiki/BM.js)
+[Trie.js](https://github.com/mb1te/string-aglortithms-visualizing/wiki/Trie.js)
 
 # Animation
 
