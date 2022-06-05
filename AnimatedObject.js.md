@@ -1,13 +1,25 @@
 ### Элементы класса AnimatedObject
 
 Конструктор (просто вызываем инициализацию):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor() {
     this.init();
 }
 ```
 
+</details>
+
 Инициализируем параметры объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(){
     this.backgroundColor = "#FFFFFF";
@@ -26,7 +38,14 @@ init(){
 }
 ```
 
+</details>
+
 Задаем цвет переднего плана и цвет фона:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setBackgroundColor(newColor) {
     this.backgroundColor = newColor;
@@ -38,7 +57,14 @@ setForegroundColor(newColor) {
 }
 ```
 
+</details>
+
 Автор кода больной ублюдок, сделал методы для задания и получения `null`:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNull() {}
 
@@ -47,7 +73,14 @@ getNull() {
 }
 ```
 
+</details>
+
 Получение и задание прозрачности:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setAlpha(newAlpha) {
     this.alpha = newAlpha;
@@ -58,7 +91,14 @@ getAlpha() {
 }
 ```
 
+</details>
+
 Получение и задание выделения:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getHighlight() {
     return this.highlighted;
@@ -69,7 +109,14 @@ setHighlight(value) {
 }
 ```
 
+</details>
+
 Получение и задание ширины (переопределено в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getWidth() {
     return 0;
@@ -78,7 +125,14 @@ getWidth() {
 setWidth(newWidth) {}
 ```
 
+</details>
+
 Получение координат центра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 centerX() {
     return this.x;
@@ -89,7 +143,14 @@ centerY() {
 }
 ```
 
+</details>
+
 Выравнивание объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 alignLeft(otherObject) {
     this.y = otherObject.centerY();
@@ -112,7 +173,14 @@ alignBottom(otherObject) {
 }
 ```
 
+</details>
+
 Находим ближайшую точку из `[left, right, top, bottom]`:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getClosestCardinalPoint(fromX, fromY) {
     let xDelta, yDelta, xPos, yPos;
@@ -146,14 +214,28 @@ getClosestCardinalPoint(fromX, fromY) {
 }
 ```
 
+</details>
+
 Получение типа выравнивания (переопределено в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 centered() {
     return false;
 }
 ```
 
+</details>
+
 Мигание выделения:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 pulseHighlight(frameNum) {
     if (this.highlighted) {
@@ -164,7 +246,14 @@ pulseHighlight(frameNum) {
 }
 ```
 
+</details>
+
 Получаем координаты объекта (переопределено в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTailPointerAttachPos(fromX, fromY, anchorPoint) {
     return [this.x, this.y];
@@ -175,14 +264,28 @@ getHeadPointerAttachPos(fromX, fromY) {
 }
 ```
 
+</details>
+
 Получаем id объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 identifier() {
     return this.objectID;
 }
 ```
 
+</details>
+
 Получаем и задаем текст и его цвет:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getText(index) {
     return this.label;
