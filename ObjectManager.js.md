@@ -1,4 +1,9 @@
 Конструктор (задаем где будем хранить объекты, ребра, канвас, параметры отрисовки):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor() {
     this.Nodes = [];
@@ -15,7 +20,14 @@ constructor() {
 }
 ```
 
+</details>
+
 Отрисовка объектов на текущем шаге:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw() {
     this.framenum++;
@@ -57,7 +69,14 @@ draw() {
 }
 ```
 
+</details>
+
 Изменяем активные слои:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setLayers(shown,layers) {
     for (let i = 0; i < layers.length; i++) {
@@ -67,7 +86,14 @@ setLayers(shown,layers) {
 }
 ```
 
+</details>
+
 Выделяем круг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addHighlightCircleObject(objectID, objectColor, radius) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -78,7 +104,14 @@ addHighlightCircleObject(objectID, objectColor, radius) {
 }
 ```
 
+</details>
+
 Задаем прозрачность ребер:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setEdgeAlpha(fromID, toID, alphaVal) {
     let oldAlpha = 1.0; 
@@ -98,7 +131,14 @@ setEdgeAlpha(fromID, toID, alphaVal) {
 }
 ```
 
+</details>
+
 Задаем и получаем прощрачность объектов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setAlpha(nodeID, alphaVal)  {
     if (this.Nodes[nodeID] != null && this.Nodes[nodeID] != undefined) {
@@ -116,7 +156,14 @@ getAlpha(nodeID) {
 }
 ```
 
+</details>
+
 Задаем и получаем цвет текста:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTextColor(nodeID, index) {
     if (this.Nodes[nodeID] != null && this.Nodes[nodeID] != undefined) {
@@ -135,7 +182,14 @@ setTextColor(nodeID, color, index) {
 }
 ```
 
+</details>
+
 Задаем активные слои:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setAllLayers(layers) {
     this.activeLayers = [];
@@ -146,7 +200,14 @@ setAllLayers(layers) {
 }
 ```
 
+</details>
+
 Сброс состояния всех слоев:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 resetLayers() {
     for (let i = 0; i <this.Nodes.length; i++) {
@@ -168,7 +229,14 @@ resetLayers() {
 }
 ```
 
+</details>
+
 Задание состояния одного слоя:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setLayer(objectID, layer) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -199,7 +267,14 @@ setLayer(objectID, layer) {
 }
 ```
 
+</details>
+
 Удаление всех объектов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 clearAllObjects() {
     this.Nodes = [];
@@ -208,7 +283,14 @@ clearAllObjects() {
 }
 ```
 
+</details>
+
 Задание цвето фона и переднего плана:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setForegroundColor(objectID, color) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -223,7 +305,14 @@ setBackgroundColor(objectID, color) {
 }
 ```
 
+</details>
+
 Получение и задание выделения объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setHighlight(nodeID, val) {
     if (this.Nodes[nodeID] == null  || this.Nodes[nodeID] == undefined) {
@@ -241,7 +330,14 @@ getHighlight(nodeID) {
 }
 ```
 
+</details>
+
 Получение и задание ширины и высоты объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setWidth(nodeID, val) {
     if (this.Nodes[nodeID] == null  || this.Nodes[nodeID] == undefined) {
@@ -272,7 +368,14 @@ getWidth(nodeID) {
 }
 ```
 
+</details>
+
 Получение цветов конкретного объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 backgroundColor(objectID) {
     if (this.Nodes[objectID] != null) {
@@ -293,7 +396,14 @@ foregroundColor(objectID) {
 }
 ```
 
+</details>
+
 Удаление ребра между объектами:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 disconnect(objectIDfrom,objectIDto) {
     let undo = null;
@@ -323,7 +433,14 @@ disconnect(objectIDfrom,objectIDto) {
 }
 ```
 
+</details>
+
 Удаление всех объектов, соединенных ребрами с текущим:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 deleteIncident(objectID) {
     let undoStack = [];
@@ -368,7 +485,14 @@ deleteIncident(objectID) {
 }
 ```
 
+</details>
+
 Удаление и получение объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 removeObject(ObjectID) {
     if (ObjectID == this.Nodes.length - 1) {
@@ -387,7 +511,14 @@ getObject(objectID) {
 }
 ```
 
+</details>
+
 Вставка круга:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addCircleObject(objectID, objectLabel) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -398,7 +529,14 @@ addCircleObject(objectID, objectLabel) {
 }
 ```
 
+</details>
+
 Получение координат объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getNodeX(nodeID) {
     if (this.Nodes[nodeID] == null || this.Nodes[nodeID] == undefined) {
@@ -415,7 +553,14 @@ getNodeY(nodeID) {
 }
 ```
 
+</details>
+
 Вычисление ширины текста:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTextWidth(text) {
     this.ctx.font = '10px sans-serif';
@@ -437,7 +582,14 @@ getTextWidth(text) {
 }
 ```
 
+</details>
+
 Получение и задание текста для конкретного объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setText(nodeID, text, index) {
     if (this.Nodes[nodeID] == null || this.Nodes[nodeID] == undefined) {
@@ -455,7 +607,14 @@ getText(nodeID, index) {
 }
 ```
 
+</details>
+
 Соединение объектов ребром:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 connectEdge(objectIDfrom, objectIDto, color, curve, directed, lab, connectionPoint) {
     let fromObj = this.Nodes[objectIDfrom];
@@ -476,7 +635,14 @@ connectEdge(objectIDfrom, objectIDto, color, curve, directed, lab, connectionPoi
 }
 ```
 
+</details>
+
 Проверка и установка объекта в `null`: 
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNull(objectID, nullVal) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -492,7 +658,14 @@ getNull(objectID) {
 }
 ```
 
+</details>
+
 Задание цвета ребра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setEdgeColor(fromID, toID, color) {
     let oldColor ="#000000";
@@ -512,7 +685,14 @@ setEdgeColor(fromID, toID, color) {
 }		
 ```
 
+</details>
+
 Выравнивания двух объектов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 alignTop(id1, id2) {
     if (this.Nodes[id1] == null || this.Nodes[id1] == undefined ||
@@ -547,7 +727,14 @@ alignBottom(id1, id2) {
 }
 ```
 
+</details>
+
 Задание выделения ребра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setEdgeHighlight(fromID, toID, val) {
     let oldHighlight = false;
@@ -567,7 +754,14 @@ setEdgeHighlight(fromID, toID, val) {
 }
 ```
 
+</details>
+
 Вставка метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addLabelObject(objectID, objectLabel, centering) {
     if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined) {
@@ -579,7 +773,14 @@ addLabelObject(objectID, objectLabel, centering) {
 }
 ```
 
+</details>
+
 Получение и задание числа элементов в объекте:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getNumElements(objectID) {
     return this.Nodes[objectID].getNumElements();
@@ -590,7 +791,14 @@ setNumElements(objectID, numElems) {
 }
 ```
 
+</details>
+
 Вставка узла дерева:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addBTreeNode(objectID, widthPerElem, height, numElems, backgroundColor, foregroundColor) {
     backgroundColor = (backgroundColor == undefined) ? "#FFFFFF" : backgroundColor;
@@ -605,7 +813,14 @@ addBTreeNode(objectID, widthPerElem, height, numElems, backgroundColor, foregrou
 }   
 ```
 
+</details>
+
 Вставка прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addRectangleObject(objectID,nodeLabel, width, height, xJustify , yJustify , backgroundColor, foregroundColor) {
     if (this.Nodes[objectID] != null || this.Nodes[objectID] != undefined) {
@@ -616,7 +831,14 @@ addRectangleObject(objectID,nodeLabel, width, height, xJustify , yJustify , back
 }
 ```
 
+</details>
+
 Задание позиции объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNodePosition(nodeID, newX, newY) {
     if (this.Nodes[nodeID] == null || this.Nodes[nodeID] == undefined) {
