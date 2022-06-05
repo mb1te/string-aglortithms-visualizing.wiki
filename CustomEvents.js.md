@@ -1,11 +1,23 @@
 Конструктор (просто создаем массив для событий):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor() {
     this.events = []
 }
 ```
 
+</details>
+
 Удаление прослушивание конкретного события:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 removeListener(kind, scope, func) {
     if (!this.events[kind]) return;
@@ -30,7 +42,14 @@ removeListener(kind, scope, func) {
 }
 ```
 
+</details>
+
 Добавляем прослушивание конкретного события:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addListener(kind, scope, func) {
     if (this.events[kind] === undefined) {
@@ -59,7 +78,14 @@ addListener(kind, scope, func) {
 }
 ```
 
+</details>
+
 Выполняем необходимые действия на полученных событиях:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 fireEvent(kind, event) {
     if (this.events[kind]) {
