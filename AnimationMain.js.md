@@ -1,12 +1,24 @@
 ### Общие переменные и функции
 
 Задаем таймер и флаг перемещения панели управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 let timer;
 let swapped = false;
 ```
 
+</details>
+
 Меняем детей от одного узла местами:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function reorderSibling(node1, node2) {
     node1.parentNode.replaceChild(node1, node2);
@@ -14,7 +26,14 @@ function reorderSibling(node1, node2) {
 }
 ```
 
+</details>
+
 Меняем расположение панели управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function swapControlDiv() {
 swapped = !swapped;
@@ -27,7 +46,14 @@ if (swapped) {
 }
 ```
 
+</details>
+
 Получение и задание кукисов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function getCookie(cookieName) {
 	let x, y;
@@ -50,7 +76,14 @@ function setCookie(cookieName,value,expireDays) {
 }
 ```
 
+</details>
+
 Общие переменные, которые используются на всех уровнях приложения (канвас, кнопки управления, скорость, пауза, размеры, менеджер анимации):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 et ANIMATION_SPEED_DEFAULT = 75;
 let objectManager;
@@ -69,7 +102,14 @@ let heightEntry;
 let sizeButton;
 ```
 
+</details>
+
 Вызов действий по нажатию кнопок:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function returnSubmit(field, funct, maxsize, intOnly) {
 	if (maxsize != undefined) {
@@ -98,7 +138,14 @@ function returnSubmit(field, funct, maxsize, intOnly) {
 }
 ```
 
+</details>
+
 Ставим анимацию на паузу, начинаем анимацию, заканчиваем анимацию:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function animWaiting() {
 	stepForwardButton.disabled = false;
@@ -129,7 +176,14 @@ function animEnded() {
 }
 ```
 
+</details>
+
 Выключаем кнопки шагов вперед-назад:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function anumUndoUnavailable() {
 	skipBackButton.disabled = true;
@@ -137,7 +191,14 @@ function anumUndoUnavailable() {
 }
 ```
 
+</details>
+
 Пауза перед следующим шагом анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function timeout() {
 	timer = setTimeout('timeout()', 30); 
@@ -146,7 +207,14 @@ function timeout() {
 }
 ```
 
+</details>
+
 Шаги вперед-назад, пропуск шага и пауза:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function doStep() {
 	animationManager.step();
@@ -178,7 +246,14 @@ function doPlayPause() {
 }
 ```
 
+</details>
+
 Добавляем элементы управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function addControl(type, name, location) {
     let element = document.createElement("input");
@@ -212,7 +287,14 @@ function addControlToAnimationBar(type,name,containerType) {
 }
 ```
 
+</details>
+
 Просто куча шагов для инициализации канваса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function initCanvas() {
 	canvas =  document.getElementById("canvas");
@@ -332,9 +414,16 @@ function initCanvas() {
 }
 ```
 
+</details>
+
 ### Элементы класса AnimationManager:
 
 Конструктор (задаем все параметры анимации и начальные объекты):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(objectManager) {
     super();
@@ -357,14 +446,28 @@ constructor(objectManager) {
 }
 ```
 
+</details>
+
 Линейная интерполяция расстояния:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 lerp(from, to, percent) {
     return (to - from) * percent + from;
 }
 ```
 
+</details>
+
 Задаем паузу и скорость анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 SetPaused(pausedValue) {
     this.animationPaused = pausedValue;
@@ -378,7 +481,14 @@ SetSpeed(newSpeed) {
 }
 ```
 
+</details>
+
 Превращаем строку в булево значение:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 parseBool(str) {
     let uppercase = str.toUpperCase();
@@ -387,7 +497,14 @@ parseBool(str) {
 }
 ```
 
+</details>
+
 Превращаем строку в цвет:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 parseColor(clr) {
     if (clr.charAt(0) == "#") {
@@ -399,7 +516,14 @@ parseColor(clr) {
 }
 ```
 
+</details>
+
 Меняем размер канваса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 changeSize() {	
     let width = parseInt(widthEntry.value);
@@ -425,7 +549,14 @@ changeSize() {
 }
 ```
 
+</details>
+
 Исполняет один блок анимацию (то есть куча команд, которые алгоритм кладет в `this.cmd[]`), много ифов на каждый вид анимации, ничего значимого тут нет:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 startNextBlock() {
 		this.awaitingStep = false;
@@ -747,7 +878,14 @@ startNextBlock() {
 	}
 ```
 
+</details>
+
 Сброс и начало новой анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 StartNewAnimation(commands) {
     clearTimeout(timer);
@@ -769,7 +907,14 @@ StartNewAnimation(commands) {
 }
 ```
 
+</details>
+
 Шаг вперед-назад:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 stepBack() {
     if (this.awaitingStep && this.undoStack != null && this.undoStack.length != 0) {
@@ -804,7 +949,14 @@ step() {
 }
 ```
 
+</details>
+
 Пропуск шага вперед-назад:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 skipBack() {
     let keepUndoing = this.undoAnimationStepIndices != null && this. undoAnimationStepIndices.length != 0;
@@ -865,7 +1017,14 @@ skipForward() {
 }
 ```
 
+</details>
+
 Полный сброс анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 clearHistory() {
     this.undoStack = [];
@@ -887,7 +1046,14 @@ resetAll() {
 }
 ```
 
+</details>
+
 Отменяем последнюю анимацию:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 finishUndoBlock(undoBlock) {
     for (let i = undoBlock.length - 1; i >= 0; i--) {
@@ -944,7 +1110,14 @@ undoLastBlock() {
 }
 ```
 
+</details>
+
 Задаем слои анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setLayer(shown, layers) {
     this.animatedObjects.setLayer(shown, layers)
@@ -959,7 +1132,14 @@ setAllLayers(layers) {
     
 ```
 
+</details>
+
 Обновляем состояние анимации (отмена прошлой, выполнение текущей, начало следующей):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 update() {	
     if (this.currentlyAnimating) {
@@ -1000,7 +1180,14 @@ update() {
 }
 ```
 
+</details>
+
 Класс, представляющей одну анимацию (движение объекта):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class SingleAnimation {
 	constructor(id, fromX, fromY, toX, toY) {
