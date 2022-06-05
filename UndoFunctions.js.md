@@ -1,4 +1,9 @@
 Отмена блока анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoBlock {
     constructor() {}
@@ -11,7 +16,14 @@ class UndoBlock {
 }
 ```
 
+</details>
+
 Отмена одного движения анимации:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoMove extends UndoBlock {
     constructor(id, fmX, fmy, tx, ty) {
@@ -31,7 +43,14 @@ class UndoMove extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена создания объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoCreate extends UndoBlock {
     constructor(id) {
@@ -45,7 +64,14 @@ class UndoCreate extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена выделения объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoHighlight extends UndoBlock {
     constructor(id, val) {
@@ -60,7 +86,14 @@ class UndoHighlight extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания высоты и ширины:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetHeight extends UndoBlock {
     constructor(id, val) {
@@ -87,7 +120,14 @@ class UndoSetWidth extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания числа элементов в объекте:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetNumElements extends UndoBlock {
     constructor(obj, newNumElems) {
@@ -118,7 +158,14 @@ class UndoSetNumElements extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания прозрачности:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetAlpha extends UndoBlock {
     constructor(id, alph) {
@@ -133,7 +180,14 @@ class UndoSetAlpha extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена установки объекта в `null`:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetNull extends UndoBlock {
     constructor(id, nv) {
@@ -148,7 +202,14 @@ class UndoSetNull extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания цветов фона и переднего плана:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetForegroundColor extends UndoBlock {
     constructor(id, color) {
@@ -175,7 +236,14 @@ class UndoSetBackgroundColor extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания текста и его цвета:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetText extends UndoBlock {
     constructor(id, str, index) {
@@ -204,7 +272,14 @@ class UndoSetTextColor extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена выделения ребра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoHighlightEdge extends UndoBlock {
     constructor(from, to, val) {
@@ -220,7 +295,14 @@ class UndoHighlightEdge extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания цвета ребра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetEdgeColor extends UndoBlock {
     constructor(from, to, color) {
@@ -236,7 +318,14 @@ class UndoSetEdgeColor extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания прозрачности ребра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetEdgeAlpha extends UndoBlock {
     constructor(from, to, alpha) {
@@ -252,7 +341,14 @@ class UndoSetEdgeAlpha extends UndoBlock {
 }
 ```
 
+</details>
+
 Отмена задания расположения объекта:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoSetPosition extends UndoBlock {
     constructor(id, x, y) {
