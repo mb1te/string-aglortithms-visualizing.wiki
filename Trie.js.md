@@ -1,6 +1,11 @@
 ### Элементы класса Trie
 
 Конструктор, задаем параметры визуализации и вызываем инициализацию:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(am, w, h) {
     super();
@@ -20,7 +25,14 @@ constructor(am, w, h) {
 }
 ```
 
+</details>
+
 Инициализация элементов экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(am, w, h) {
     super.init.call(this, am, w, h);
@@ -29,7 +41,14 @@ init(am, w, h) {
 }
 ```
 
+</details>
+
 Создание панели управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addControls() {
     this.controls = [];
@@ -52,7 +71,14 @@ addControls() {
 }
 ```
 
+</details>
+
 Включение и выключение интерфейса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 disableUI(event) {
     this.setEnabled(false);
@@ -69,7 +95,14 @@ setEnabled(b) {
 }
 ```
 
+</details>
+
 Сброс состояния экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 reset() {
     this.nextId = 0;
@@ -89,14 +122,28 @@ reset() {
 }
 ```
 
+</details>
+
 Идентификатор следующего графического элемента:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newId() {
     return this.nextId++;
 }
 ```
 
+</details>
+
 Создание узла бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newNode(value, parent) {
     return {
@@ -113,7 +160,14 @@ newNode(value, parent) {
 }
 ```
 
+</details>
+
 Добавление потомка узлу бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addNodeChild(node, child) {
     node.childValuesSorted.push(child.value);
@@ -122,7 +176,14 @@ addNodeChild(node, child) {
 }
 ```
 
+</details>
+
 Удаление узла бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 removeNode(node) {
     let parent = node.parent;
@@ -143,7 +204,14 @@ removeNode(node) {
 }
 ```
 
+</details>
+
 Выделение узла бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNodeEow(node, eow) {
     node.eow = eow;
@@ -151,14 +219,28 @@ setNodeEow(node, eow) {
 }
 ```
 
+</details>
+
 Выводим текущее состояние:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setStatus(msg) {
     this.cmd("SetText", this.statusId, msg);
 }
 ```
 
+</details>
+
 Отрисовка бора с нуля:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 redrawTree() {
     this.calculateWidth(this.root);
@@ -167,7 +249,14 @@ redrawTree() {
 }
 ```
 
+</details>
+
 Вычисление ширины бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 calculateWidth(node) {
     let ch;
@@ -185,7 +274,14 @@ calculateWidth(node) {
 }
 ```
 
+</details>
+
 Перемещение бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 repositionTree() {
     this.root.x = canvas.width / 2;
@@ -207,7 +303,14 @@ repositionChildren(node) {
 }
 ```
 
+</details>
+
 Определение позиций узлов поддерева:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 realizePositions(node) {
     if (node.id === undefined) {
@@ -226,7 +329,14 @@ realizePositions(node) {
 }
 ```
 
+</details>
+
 Поиск строки в боре:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 lookupWrapper(event) {
     let key = this.txtKey.value;
@@ -277,7 +387,14 @@ lookup(key) {
 }
 ```
 
+</details>
+
 Вставка строки в бор:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 insertWrapper(event) {
     let key = this.txtKey.value;
@@ -324,7 +441,14 @@ insert(key) {
 }
 ```
 
+</details>
+
 Удаление строки из бора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 removeWrapper(event) {
     let key = this.txtKey.value;
@@ -412,9 +536,16 @@ remove(key) {
 }
 ```
 
+</details>
+
 ### Функции на уровне файла
 
 Запуск алгоритма:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 let algorithm;
 
