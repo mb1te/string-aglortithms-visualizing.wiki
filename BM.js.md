@@ -1,6 +1,11 @@
 ### Элементы класса BM
 
 Конструктор, задаем параметры визуализации и вызываем инициализацию:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(am, w, h) {
     super(am);
@@ -23,7 +28,14 @@ constructor(am, w, h) {
 }
 ```
 
+</details>
+
 Инициализация элементов экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(am, w, h) {
     super.init.call(this, am, w, h);
@@ -32,7 +44,14 @@ init(am, w, h) {
 }
 ```
 
+</details>
+
 Создание панели управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addControls() {
     this.controls = [];
@@ -55,7 +74,14 @@ addControls() {
 }
 ```
 
+</details>
+
 Включение и выключение интерфейса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 disableUI(event) {
     this.setEnabled(false);
@@ -72,7 +98,14 @@ setEnabled(b) {
 }
 ```
 
+</details>
+
 Сброс состояния экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 reset() {
     let lastKeys, lastStr;
@@ -137,14 +170,28 @@ reset() {
 }
 ```
 
+</details>
+
 Идентификатор следующего графического элемента:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newId() {
     return this.nextId++;
 }
 ```
 
+</details>
+
 Выводим количество сравнений:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 incrementCounter() {
     ++this.counter;
@@ -152,14 +199,28 @@ incrementCounter() {
 }
 ```
 
+</details>
+
 Выводим текущее состояние:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setStatus(msg) {
     this.cmd("SetText", this.statusId, msg);
 }
 ```
 
+</details>
+
 Выводим букву в прямоугольнике:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newCharBox(value, u, v) {
     let id = this.newId();
@@ -170,7 +231,14 @@ newCharBox(value, u, v) {
 }
 ```
 
+</details>
+
 Координаты uOv в координаты xOy:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 uvToXy(rect) {
     rect.x = this.MARGIN_X +
@@ -180,7 +248,14 @@ uvToXy(rect) {
 }
 ```
 
+</details>
+
 Задаем текущий индекс в тексте:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setTextIndex(index, inhibitShift) {
     if (this.textIndex !== undefined && this.textIndex < this.text.length) {
@@ -196,7 +271,14 @@ setTextIndex(index, inhibitShift) {
 }
 ```
 
+</details>
+
 Задаем текущий индекс в паттерне:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setPatternIndex(index) {
     if (this.patternIndex !== undefined) {
@@ -208,14 +290,28 @@ setPatternIndex(index) {
 }
 ```
 
+</details>
+
 Выделяем активный элемент:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setActive(id, b) {
     this.cmd("SetForegroundColor", id, b ? this.ACTIVE_FG_COLOR : this.NORMAL_FG_COLOR);
 }
 ```
 
+</details>
+
 Обновляем сдвиг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 updateShift() {
     if (this.textIndex !== this.patternShift + this.patternIndex) {
@@ -227,7 +323,14 @@ updateShift() {
 }
 ```
 
+</details>
+
 Реализация алгоритма Бойера-Мура:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 searchWrapper() {
     this.reset();
@@ -296,9 +399,16 @@ search() {
 }
 ```
 
+</details>
+
 ### Функции на уровне файла
 
 Запуск алгоритма:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 let algorithm;
 
