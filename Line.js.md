@@ -1,6 +1,11 @@
 ### Параметры отрисовки линий
 
 Задаем диапазон толщины обычной линии и ее выделения:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 let LINE_maxHeightDiff = 5;
 let LINE_minHeightDiff = 3;
@@ -8,7 +13,14 @@ let LINE_range = LINE_maxHeightDiff - LINE_minHeightDiff + 1;
 let LINE_highlightDiff = 3;
 ```
 
+</details>
+
 Класс, отменяющий проведение линии:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 class UndoConnect {
     constructort(from, to, createConnection, edgeColor, isDirected, cv, lab, anch) {
@@ -36,9 +48,16 @@ class UndoConnect {
 }
 ```
 
+</details>
+
 ### Элементы класса Line
 
 Конструктор (задаем координаты, цвет, толщину):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(n1, n2, color, cv, d, weight, anchorIndex){
         this.arrowHeight = 8;
@@ -58,7 +77,14 @@ constructor(n1, n2, color, cv, d, weight, anchorIndex){
     }
 ```
 
+</details>
+
 Задание и получение цвета линии:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 color() {
     return this.edgeColor;   
@@ -70,7 +96,14 @@ setColor(newColor) {
 }
 ```
 
+</details>
+
 Задание выделения линии и его мигания:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setHighlight(highlightVal) {
     this.highlighted = highlightVal;   
@@ -86,14 +119,28 @@ pulseHighlight(frameNum) {
 }
 ```
 
+</details>
+
 Проверяем была ли уже проведена текущая линия через такую точку:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 hasNode(n) {
     return ((this.Node1 == n) || (this.Node2 == n));   
 }
 ```
 
+</details>
+
 Создание элемента, отменяющего проведение линии:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 createUndoDisconnect () {
     return new UndoConnect(
@@ -109,7 +156,14 @@ createUndoDisconnect () {
 }
 ```
 
+</details>
+
 Получение знака числа:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 sign(n) {
     if (n > 0) return 1;
@@ -117,7 +171,14 @@ sign(n) {
 }
 ```
 
+</details>
+
 Отрисовка вектора:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 drawArrow(pensize, color, context) {		
     context.strokeStyle = color;
@@ -174,7 +235,14 @@ drawArrow(pensize, color, context) {
 }
 ```
 
+</details>
+
 Отрисовка линии:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw(ctx) {
     if (!this.addedToScene) return;   
