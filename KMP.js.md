@@ -1,6 +1,11 @@
 ### Элементы класса KMP
 
 Конструктор, задаем параметры визуализации и вызываем инициализацию:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(am, w, h) {
     super(am);
@@ -25,7 +30,14 @@ constructor(am, w, h) {
 }
 ```
 
+</details>
+
 Инициализация элементов экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(am, w, h) {
     super.init.call(this, am, w, h);
@@ -34,7 +46,14 @@ init(am, w, h) {
 }
 ```
 
+</details>
+
 Создание панели управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addControls() {
     this.controls = [];
@@ -53,7 +72,14 @@ addControls() {
 }
 ```
 
+</details>
+
 Включение и выключение интерфейса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 disableUI(event) {
     this.setEnabled(false);
@@ -70,7 +96,14 @@ setEnabled(b) {
 }
 ```
 
+</details>
+
 Сброс состояния экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 reset() {
     this.text = undefined;
@@ -154,14 +187,28 @@ reset() {
 }
 ```
 
+</details>
+
 Идентификатор следующего графического элемента:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newId() {
     return this.nextId++;
 }
 ```
 
+</details>
+
 Выводим количество сравнений во время построения префикс-функции:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 incrementCounterBuild() {
     ++this.counterBuild;
@@ -169,7 +216,14 @@ incrementCounterBuild() {
 }
 ```
 
+</details>
+
 Выводим количество сравнений во время поиска шаблона:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 incrementCounterSearch() {
     ++this.counterSearch;
@@ -177,14 +231,28 @@ incrementCounterSearch() {
 }
 ```
 
+</details>
+
 Выводим текущее состояние:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setStatus(msg) {
     this.cmd("SetText", this.statusId, msg);
 }
 ```
 
+</details>
+
 Выводим букву в прямоугольнике:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 newCharBox(value, u, v) {
     let x = this.MARGIN_X + u * this.BOX_WIDTH;
@@ -195,7 +263,14 @@ newCharBox(value, u, v) {
 }
 ```
 
+</details>
+
 Координаты uOv в координаты xOy:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 uvToXy(rect) {
     rect.x =
@@ -217,7 +292,14 @@ uvToXy(rect) {
 }
 ```
 
+</details>
+
 Задаем текущий текст:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setText(text, doAnim) {
     if (doAnim === undefined) doAnim = true;
@@ -232,7 +314,14 @@ setText(text, doAnim) {
 }
 ```
 
+</details>
+
 Задаем текущий индекс в тексте:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setTextIndex(index, doAnim, doShift) {
     if (doAnim === undefined) doAnim = true;
@@ -253,7 +342,14 @@ setTextIndex(index, doAnim, doShift) {
 }
 ```
 
+</details>
+
 Задаем текущий индекс в паттерне:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setPatternIndex(index, doAnim) {
     if (doAnim === undefined) doAnim = true;
@@ -271,14 +367,28 @@ setPatternIndex(index, doAnim) {
 }
 ```
 
+</details>
+
 Выделяем активный элемент:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setActive(id, b) {
     this.cmd("SetForegroundColor", id, b ? this.ACTIVE_FG_COLOR : this.NORMAL_FG_COLOR);
 }
 ```
 
+</details>
+
 Обновляем сдвиг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 updateShift() {
     if (this.textIndex !== this.patternShift + this.patternIndex) {
@@ -288,7 +398,14 @@ updateShift() {
 }
 ```
 
+</details>
+
 Обработка не совпавших элементов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setFailureFnValue(index, value, doAnim) {
     if (doAnim === undefined) doAnim = true;
@@ -371,7 +488,14 @@ buildFailureFn(doAnim) {
 }
 ```
 
+</details>
+
 Реализация алгоритма КМП:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 searchWrapper() {
     this.reset();
@@ -440,9 +564,16 @@ search() {
 }
 ```
 
+</details>
+
 ### Функции на уровне файла
 
 Запуск алгоритма:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 let algorithm;
 
