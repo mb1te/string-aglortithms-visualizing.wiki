@@ -1,6 +1,11 @@
 ### Элементы класса UndoDeleteCircle (отмена удаления круга)
 
 Конструктор (id, центр, цвета):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, lab, x, y, foregroundColor, backgroundColor, l) {
     super();
@@ -15,7 +20,14 @@ constructor(id, lab, x, y, foregroundColor, backgroundColor, l) {
 }
 ```
 
+</details>
+
 Отменяем начальный шаг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 undoInitialStep(world) {
     world.addCircleObject(this.objectID, this.nodeLabel);
@@ -26,9 +38,16 @@ undoInitialStep(world) {
 }
 ```
 
+</details>
+
 ### Элементы класса AnimatedCircle
 
 Конструктор (id и подпись):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(objectID, objectLabel) {
     super();
@@ -43,7 +62,14 @@ constructor(objectID, objectLabel) {
 }
 ```
 
+</details>
+
 Получение координат круга:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTailPointerAttachPos(fromX, fromY, anchorPoint) {
     return this.getHeadPointerAttachPos(fromX, fromY);	
@@ -60,7 +86,14 @@ getHeadPointerAttachPos(fromX, fromY) {
 }
 ```
 
+</details>
+
 Получение и задание радиуса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getWidth() {
     return this.radius * 2;
@@ -71,7 +104,14 @@ setWidth(newWidth) {
 }
 ```
 
+</details>
+
 Отрисовка круга:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw(ctx) {
     ctx.globalAlpha = this.alpha;
@@ -118,7 +158,14 @@ draw(ctx) {
 }
 ```
 
+</details>
+
 Создание элемента, отменяющего удаление круга:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 createUndoDelete() {
     return new UndoDeleteCircle(this.objectID, this.label, this.x, this.y, this.foregroundColor, this.backgroundColor, this.layer);
