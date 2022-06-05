@@ -1,6 +1,11 @@
 ### Функции на уровне файла
 
 Добавление метки на панель управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function addLabelToAlgorithmBar(labelName) {
     let element = document.createTextNode(labelName);
@@ -15,7 +20,14 @@ function addLabelToAlgorithmBar(labelName) {
 }
 ```
 
+</details>
+
 Добавление чекбокса на панель управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function addCheckboxToAlgorithmBar(boxLabel) {
     let element = document.createElement("input");
@@ -33,7 +45,14 @@ function addCheckboxToAlgorithmBar(boxLabel) {
 }
 ```
 
+</details>
+
 Добавление радиокнопок на панель управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function addRadioButtonGroupToAlgorithmBar(buttonNames, groupName) {
     let buttonList = [];
@@ -66,7 +85,14 @@ function addRadioButtonGroupToAlgorithmBar(buttonNames, groupName) {
 }
 ```
 
+</details>
+
 Добавление инпута на панель управления:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function addControlToAlgorithmBar(type, name) {
     let element = document.createElement("input");
@@ -83,7 +109,14 @@ function addControlToAlgorithmBar(type, name) {
 }
 ```
 
+</details>
+
 Проверка нажата ли клавиша управления (BackSpace, Tab, "%", "&", "'", "(", "."):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 function controlKey(keyASCII) {
     return keyASCII == 8 || 
@@ -96,9 +129,16 @@ function controlKey(keyASCII) {
 }
 ```
 
+</details>
+
 ### Элементы класса `Algorithm`
 
 Задаем прозрачность:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setCodeAlpha(code, newAlpha) {
     for (let i = 0; i < code.length; i++) {
@@ -109,7 +149,14 @@ setCodeAlpha(code, newAlpha) {
 }
 ```
 
+</details>
+
 Создаем канвас с заданными начальной точкой, размером и цветом:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addCodeToCanvasBase(code, start_x, start_y, line_height, standard_color, layer) {
     layer = typeof layer !== 'undefined' ? layer : 0;
@@ -131,7 +178,14 @@ addCodeToCanvasBase(code, start_x, start_y, line_height, standard_color, layer) 
 }
 ```
 
+</details>
+
 Сброс всех элементов экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(am, w, h) {
     this.animationManager = am;
@@ -148,12 +202,26 @@ init(am, w, h) {
 }
 ```
 
+</details>
+
 Сброс размера (перегружается в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 sizeChanged(newWidth, newHeight) {}
 ```
 
+</details>
+
 Совершение действия:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 implementAction(funct, val) {
     let nxt = [funct, val];
@@ -163,7 +231,14 @@ implementAction(funct, val) {
 }
 ```
 
+</details>
+
 Проверка, что строка является числом:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 isAllDigits(str) {
     for (let i = str.length - 1; i >= 0; i--) {
@@ -173,7 +248,14 @@ isAllDigits(str) {
 }
 ```
 
+</details>
+
 Приведение числа к единому виду:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 normalizeNumber(input, maxLen) {
     if (!this.isAllDigits(input) || input == "") return input;
@@ -181,14 +263,28 @@ normalizeNumber(input, maxLen) {
 }
 ```
 
+</details>
+
 Включение и выключение интерфейса (перегружается в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 disableUI(event) {}
 
 enableUI(event) {}
 ```
 
+</details>
+
 Обработка событий с вещественными числами:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 returnSubmitFloat(field, funct, maxsize) {
     if (maxsize) field.size = maxsize;
@@ -208,7 +304,14 @@ returnSubmitFloat(field, funct, maxsize) {
 }
 ```
 
+</details>
+
 Обработка событий с целыми числами:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 returnSubmit(field, funct, maxsize, intOnly) {
     if (maxsize != undefined) field.size = maxsize;
@@ -227,19 +330,40 @@ returnSubmit(field, funct, maxsize, intOnly) {
 }
 ```
 
+</details>
+
 Задаем исполнение события по нажатию контрольной клавиши:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 addReturnSubmit(field, action) {
     field.onkeydown = this.returnSubmit(field, action, 4, false);
 }
 ```
 
+</details>
+
 Сброс (перегружается в потомках):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 reset() {}
 ```
 
+</details>
+
 Отмена действия события:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 undo(event) {
     this.actionHistory.pop();
@@ -252,14 +376,28 @@ undo(event) {
 }
 ```
 
+</details>
+
 Очистка истории:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 clearHistory() {
     this.actionHistory = [];
 }
 ```
 
+</details>
+
 Добавление команды в список к исполнению:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 cmd() {
     if (this.recordAnimation) {
