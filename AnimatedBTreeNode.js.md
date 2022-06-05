@@ -1,6 +1,11 @@
 ### Элементы класса UndoDeleteBTreeNode (отмена удаления узла)
 
 Конструктор (задаем текст в узле, ширину, высоту, отступы, цвета):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, numLab, labelText, x, y, wPerElement, nHeight, lColors, bgColor, fgColor, l, highlighted) {
     this.objectID = id;
@@ -19,7 +24,14 @@ constructor(id, numLab, labelText, x, y, wPerElement, nHeight, lColors, bgColor,
 }
 ```
 
+</details>
+
 Отменяем начальный шаг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 undoInitialStep(world) {
     world.addBTreeNode(this.objectID, this.widthPerElem, this.nodeHeight, this.numElems, this.backgroundColor, this.foregroundColor);
@@ -33,9 +45,16 @@ undoInitialStep(world) {
 }
 ```
 
+</details>
+
 ### Элементы класса AnimatedBTreeNode (узлы дерева)
 
 Конструктор (задаем id, ширину, высоту, число элементов, цвета):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor (id, widthPerElem, h, numElems,  fillColor, edgeColor) {
     super();
@@ -47,7 +66,14 @@ constructor (id, widthPerElem, h, numElems,  fillColor, edgeColor) {
 }
 ```
 
+</details>
+
 Инициализация элементов экземпляра класса:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 init(id, widthPerElem, h, numElems,  fillColor, edgeColor) {
     let MIN_WIDTH = 10;
@@ -66,14 +92,28 @@ init(id, widthPerElem, h, numElems,  fillColor, edgeColor) {
 }
 ```
 
+</details>
+
 Число элементов в дереве:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getNumElements() {
     return this.numLabels;
 }
 ```
 
+</details>
+
 Вычисление ширины дерева:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getWidth() {
     if (this.numLabels > 0) return  (this.widthPerElement * this.numLabels);
@@ -81,7 +121,14 @@ getWidth() {
 }
 ```
 
+</details>
+
 Задаем число элементов в дереве:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNumElements(newNumElements) {
     if (this.numLabels < newNumElements) {
@@ -99,7 +146,14 @@ setNumElements(newNumElements) {
 }
 ```
 
+</details>
+
 Вычисляем координаты краев узла относительно центра:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 left() {
     return this.x  - this.getWidth() / 2.0;
@@ -118,7 +172,14 @@ bottom() {
 }
 ```
 
+</details>
+
 Отрисовка дерева:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw(context) {
     let startX;
@@ -170,14 +231,28 @@ draw(context) {
     }
 ```
 
+</details>
+
 Высота дерева:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getHeight() {
     return this.nodeHeight;
 }
 ```
 
+</details>
+
 Задаем цвет переднего плана:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setForegroundColor(newColor) {
     this.foregroundColor = newColor;
@@ -187,7 +262,14 @@ setForegroundColor(newColor) {
 }
 ```
 
+</details>
+
 Получение указателя на хвост узла по координатам:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTailPointerAttachPos(fromX, fromY, anchor) {
     if (anchor == 0) {
@@ -202,7 +284,14 @@ getTailPointerAttachPos(fromX, fromY, anchor) {
 }
 ```
 
+</details>
+
 Получение указателя на голову узла по координатам:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getHeadPointerAttachPos(fromX, fromY) {
     if (fromY < this.y - this.nodeHeight / 2) {
@@ -220,14 +309,28 @@ getHeadPointerAttachPos(fromX, fromY) {
 }
 ```
 
+</details>
+
 Инициализация элемента, отменяющего удаление узлов:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 createUndoDelete() {
     return new UndoDeleteBTreeNode(this.objectID, this.numLabels, this.labels, this.x, this.y, this.widthPerElement, this.nodeHeight, this.labelColors, this.backgroundColor, this.foregroundColor, this.layer, this.highlighted);
 }
 ```
 
+</details>
+
 Получение и задание цвета текста:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTextColor(textIndex) {
     textIndex = !textIndex ? 0 : textIndex;
