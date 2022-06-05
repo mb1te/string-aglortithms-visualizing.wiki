@@ -1,6 +1,11 @@
 ### Элементы класса UndoDeleteRectangle (отмена удаления прямоугольника)
 
 Конструктор (id, координаты, размер, цвета):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, lab, x, y, w, h, xJust, yJust, bgColor, fgColor, highlight, lay) {
     super();
@@ -19,7 +24,14 @@ constructor(id, lab, x, y, w, h, xJust, yJust, bgColor, fgColor, highlight, lay)
 }
 ```
 
+</details>
+
 Отменяем начальный шаг:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 undoInitialStep(world) {
     world.addRectangleObject(this.objectID, this.nodeLabel, this.width, this.height, this.xJustify, this.yJustify, this.backgroundColor, this.foregroundColor);
@@ -29,9 +41,16 @@ undoInitialStep(world) {
 }
 ```
 
+</details>
+
 ### Элементы класса AnimatedRectangle
 
 Конструктор (id, координаты, размер, выравнивание, цвета):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, val, wth, hgt,  xJust, yJust, fillColor, edgeColor) {
     super();
@@ -54,7 +73,14 @@ constructor(id, val, wth, hgt,  xJust, yJust, fillColor, edgeColor) {
 }
 ```
 
+</details>
+
 Задание и получение указателя на `null`:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setNull(np) {
     this.nullPointer = np;
@@ -65,7 +91,14 @@ getNull() {
 }
 ```
 
+</details>
+
 Различные выравнивания прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 left() {
     if (this.xJustify == "left") {
@@ -141,14 +174,28 @@ right() {
 }
 ```
 
+</details>
+
 Получение координат прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getHeadPointerAttachPos(fromX, fromY) {
     return this.getClosestCardinalPoint(fromX, fromY);			
 }
 ```
 
+</details>
+
 Получение и задание ширины и высоты:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getWidth() {
     return this.w;
@@ -167,7 +214,14 @@ setHeight(hght) {
 }
 ```
 
+</details>
+
 Отрисовка прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw(context) {
     if (!this.addedToScene) return;
@@ -250,21 +304,42 @@ draw(context) {
 }
 ```
 
+</details>
+
 Задание текста в прямоугольнике:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setText(newText, textIndex) {
     this.label = newText;
 }
 ```
 
+</details>
+
 Задание выделения прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setHighlight(value) {
     this.highlighted = value;
 }
 ```
 
+</details>
+
 Создание элемента, отменяющего удаление прямоугольника:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 createUndoDelete()  {
     return new UndoDeleteRectangle(this.objectID, this.label, this.x, this.y, this.w, this.h, this.xJustify, this.yJustify, this.backgroundColor, this.foregroundColor, this.highlighted, this.layer);
