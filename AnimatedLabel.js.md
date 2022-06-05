@@ -1,6 +1,11 @@
 ### Элементы класса UndoDeleteLabel (отмена удаления метки)
 
 Конструктор (id, метка, координаты, выравнивание, цвет):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, lab, x, y, centered, color, l) {
     super();
@@ -14,7 +19,14 @@ constructor(id, lab, x, y, centered, color, l) {
 }
 ```
 
+</details>
+
 Отмена начального шага:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 undoInitialStep(world) {
     world.addLabelObject(this.objectID, this.nodeLabel, this.labCentered);
@@ -24,9 +36,16 @@ undoInitialStep(world) {
 }
 ```
 
+</details>
+
 ### Элементы класса AnimatedLabel
 
 Конструктор (id, метка, выравнивание, ширина):
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 constructor(id, val, center, initialWidth) {
     super();
@@ -44,14 +63,28 @@ constructor(id, val, center, initialWidth) {
 }
 ```
 
+</details>
+
 Получение типа выравнивания:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 centered() {
     return this.centering;
 }
 ```
 
+</details>
+
 Отрисовка метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 draw(ctx) {
     if (!this.addedToScene) return;
@@ -91,7 +124,14 @@ draw(ctx) {
 }
 ```
 
+</details>
+
 Выравнивания метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 alignLeft(otherObject) {
     if (this.centering) {
@@ -134,28 +174,56 @@ alignBottom(otherObject) {
 }
 ```
 
+</details>
+
 Получение ширины:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getWidth() {
     return this.width;
 }
 ```
 
+</details>
+
 Выделение метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setHighlight(value) {
     this.highlighted = value;
 }
 ```
 
+</details>
+
 Создание элемента, отменяющего удаление метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 createUndoDelete() {
     return new UndoDeleteLabel(this.objectID, this.label, this.x, this.y, this.centering, this.labelColor, this.layer);
 }     
 ```
 
+</details>
+
 Получение центра метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 centerX() {
     return this.centering ? this.x : this.x + this.textWidth;
@@ -166,7 +234,14 @@ centerY() {
 }
 ```
 
+</details>
+
 Получение углов метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 top() {
     return this.centering ? this.y - 5 : this.y;
@@ -186,7 +261,14 @@ left() {
 }
 ```
 
+</details>
+
 Получение координат метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 getTailPointerAttachPos(fromX, fromY, anchorPoint) {			 
     return this.getClosestCardinalPoint(fromX, fromY); 
@@ -197,7 +279,14 @@ getHeadPointerAttachPos (fromX, fromY) {
 }
 ```
 
+</details>
+
 Задание текста метки:
+
+<details>
+
+<summary>Код</summary>
+
 ```js
 setText(newText, textIndex, initialWidth) {
     this.label = newText;
